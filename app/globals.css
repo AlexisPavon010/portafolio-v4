@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #07080b;
+  --color-graphite: #14161e;
+  --color-paper: #f4f0e8;
+  --color-mute: #c4bdb2;
+  --color-orange: #ff4d1c;
+  --color-orange-soft: #ffb199;
+  --color-violet: #8b6cff;
+  --color-cyan: #3ee0ff;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --duration-move: 560ms;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100%;
+  background:
+    radial-gradient(ellipse 70% 42% at 88% -8%, rgba(255, 77, 28, 0.18), transparent 52%),
+    radial-gradient(ellipse 46% 36% at -8% 18%, rgba(139, 108, 255, 0.14), transparent 50%),
+    radial-gradient(ellipse 36% 28% at 100% 88%, rgba(62, 224, 255, 0.08), transparent 46%),
+    linear-gradient(rgba(244, 240, 232, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 240, 232, 0.035) 1px, transparent 1px),
+    #07080b;
+  background-size: auto, auto, auto, 76px 76px, 76px 76px, auto;
+  color: var(--color-paper);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: #ff4d1c;
+  color: #1a0c07;
+}
+
+:focus-visible {
+  outline: 2px solid #3ee0ff;
+  outline-offset: 3px;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.panel {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.018)),
+    #14161e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.holo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 77, 28, 0.95),
+    rgba(255, 77, 28, 0) 32%,
+    rgba(139, 108, 255, 0.85) 52%,
+    rgba(62, 224, 255, 0) 70%,
+    rgba(62, 224, 255, 0.9)
+  );
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.delay-1 {
+  animation-delay: 80ms;
+}
+
+.delay-2 {
+  animation-delay: 160ms;
+}
+
+.delay-3 {
+  animation-delay: 240ms;
+}
+
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 28%;
+  background: linear-gradient(180deg, transparent, rgba(62, 224, 255, 0.14), transparent);
+  animation: scan 7.5s linear infinite;
+  pointer-events: none;
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(255, 177, 153, 0.35);
+  border-radius: 999px;
+  animation: spin 28s linear infinite;
+}
+
+.orbit-b {
+  border-color: rgba(139, 108, 255, 0.45);
+  animation-duration: 38s;
+  animation-direction: reverse;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(-130%);
+  }
+  to {
+    transform: translateY(430%);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+::view-transition-group(.morph) {
+  animation-duration: var(--duration-move);
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-old(.fade) {
+  animation: 220ms ease both vt-out;
+}
+
+::view-transition-new(.rise) {
+  animation: 560ms cubic-bezier(0.16, 1, 0.3, 1) both vt-rise;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-image-pair(*) {
+    animation: none !important;
+  }
+}
